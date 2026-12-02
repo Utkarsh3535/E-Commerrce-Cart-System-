@@ -1,0 +1,21 @@
+{
+  "overrides": {
+    "sk6de222": {
+      "image": "sk6de222.jpg"
+    }
+  },
+  "hidden": [],
+  "custom": [
+    {
+      "id": "sk6de222",
+      "name": "Maggi",
+      "brand": "Nestle",
+      "category": "noodles",
+      "price_inr": 10.0,
+      "stock": 39,
+      "description": "",
+      "color": "",
+      "sizes": []
+    }
+  ]
+}

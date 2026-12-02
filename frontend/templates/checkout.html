@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Checkout{% endblock %}
+{% block page %}checkout{% endblock %}
+{% block content %}
+<section class="wrap page-head"><h1>Checkout</h1><p class="muted">Enter your delivery details and place the order.</p></section>
+<section class="wrap cart-layout" id="checkout-root">
+  <form id="checkout-form" class="panel form-grid" novalidate>
+    <h2 class="span-2">Delivery address</h2>
+    <label>Full name<input name="name" autocomplete="name" required></label>
+    <label>Mobile number<input name="phone" inputmode="numeric" maxlength="10" autocomplete="tel-national" placeholder="10 digits" required></label>
+    <label class="span-2">Address<textarea name="address" rows="2" autocomplete="street-address" placeholder="House no., street, area" required></textarea></label>
+    <label>City<input name="city" autocomplete="address-level2" required></label>
+    <label>PIN code<input name="pincode" inputmode="numeric" maxlength="6" autocomplete="postal-code" placeholder="6 digits" required></label>
+
+    <h2 class="span-2">Payment</h2>
+    <div class="pay-options span-2" role="radiogroup" aria-label="Payment method">
+      <label class="pay"><input type="radio" name="paymentMethod" value="cod" checked><span><b>Cash on delivery</b><small>Pay when your order arrives</small></span></label>
+      <label class="pay"><input type="radio" name="paymentMethod" value="upi"><span><b>UPI</b><small>Demo only, no real payment is taken</small></span></label>
+      <label class="pay"><input type="radio" name="paymentMethod" value="card"><span><b>Card</b><small>Demo only, no real payment is taken</small></span></label>
+    </div>
+    <p class="field-error span-2" id="form-error" role="alert" hidden></p>
+    <button type="submit" class="btn btn-primary btn-lg span-2" id="place-order">Place order</button>
+  </form>
+
+  <aside class="summary">
+    <h2>Your order</h2>
+    <div id="co-items" class="mini-items"></div>
+    <div class="promo">
+      <label for="promo-input">Promo code</label>
+      <div class="promo-row"><input id="promo-input" placeholder="SAVE10 or FLAT5" autocomplete="off"><button type="button" class="btn btn-ghost" id="promo-apply">Apply</button></div>
+      <div id="promo-applied" class="promo-applied"></div>
+    </div>
+    <div id="pricing"></div>
+    <div id="co-errors"></div>
+  </aside>
+</section>
+<section class="wrap" id="checkout-empty" hidden>
+  <div class="empty"><h3>Nothing to check out yet</h3><p>Your cart is empty.</p><a class="btn btn-primary" href="/">Browse products</a></div>
+</section>
+{% endblock %}

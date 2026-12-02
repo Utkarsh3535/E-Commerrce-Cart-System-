@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+{% block title %}Shop branded fashion & everyday essentials{% endblock %}
+{% block page %}home{% endblock %}
+{% block content %}
+{% set collage = ['gr009', 'ow002', 'cl001', 'dr001'] %}
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <h1>Atta se sneakers tak,<br>sab kuch ek jagah.</h1>
+      <p>{{ products|length }} products from brands you already trust. Pick your size, add to cart and check out in minutes. Free delivery on orders over ₹999.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary btn-lg" href="#shop" data-jump="shop">Start shopping</a>
+        <a class="btn btn-ghost btn-lg" href="#shop" data-cat="grocery">Grocery &amp; snacks</a>
+      </div>
+      <ul class="hero-perks">
+        <li>Use code <b>SAVE10</b> for 10% off</li>
+        <li>Flat ₹425 off with <b>FLAT5</b></li>
+      </ul>
+    </div>
+    <div class="hero-collage" aria-hidden="true">
+      {% for pid in collage %}{% set hp = products|selectattr('product_id','equalto',pid)|first %}
+      <a class="collage-tile t{{ loop.index }}" href="/product/{{ hp.product_id }}" tabindex="-1">
+        <img src="{{ hp.image_url }}" alt="">
+        <span>{{ hp.name }}</span>
+      </a>{% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="wrap cats" aria-label="Shop by category">
+  <div class="cat-row" id="cat-row">
+    <button type="button" class="cat-chip is-active" data-cat="">
+      <span class="cat-thumb all">All</span><span>All products</span>
+    </button>
+    {% for c in categories %}{% set cp = products|selectattr('category','equalto',c)|first %}
+    <button type="button" class="cat-chip" data-cat="{{ c }}">
+      <span class="cat-thumb"><img src="{{ cp.image_url }}" alt="" loading="lazy"></span>
+      <span>{{ category_label(c) }}</span>
+    </button>{% endfor %}
+  </div>
+</section>
+
+<section class="wrap shop" id="shop">
+  <aside class="filters" id="filters" aria-label="Filters">
+    <div class="filters-head"><h2>Filters</h2><button type="button" class="link-btn" id="clear-filters">Clear all</button></div>
+    <details class="fgroup" open><summary>Brand</summary>
+      <div class="fgroup-body scroll">{% for b in brands %}<label class="check"><input type="checkbox" class="f-brand" value="{{ b }}"><span>{{ b }}</span></label>{% endfor %}</div>
+    </details>
+    <details class="fgroup"><summary>Fit</summary>
+      <div class="fgroup-body">{% for fit in ['Slim Fit','Regular Fit','Straight Fit','Loose Fit'] %}<label class="check"><input type="checkbox" class="f-fit" value="{{ fit }}"><span>{{ fit }}</span></label>{% endfor %}</div>
+    </details>
+    <details class="fgroup"><summary>Clothing size</summary>
+      <div class="fgroup-body pills">{% for z in sizes %}<label class="pill"><input type="checkbox" class="f-csize" value="{{ z }}"><span>{{ z }}</span></label>{% endfor %}</div>
+    </details>
+    <details class="fgroup"><summary>Shoe &amp; footwear size</summary>
+      <div class="fgroup-body pills">{% for z in shoe_sizes %}<label class="pill"><input type="checkbox" class="f-fsize" value="{{ z }}"><span>{{ z }}</span></label>{% endfor %}</div>
+    </details>
+    <details class="fgroup" open><summary>Price (₹)</summary>
+      <div class="fgroup-body price-inputs"><input id="min-price" type="number" min="0" placeholder="Min" aria-label="Minimum price"><span>to</span><input id="max-price" type="number" min="0" placeholder="Max" aria-label="Maximum price"></div>
+    </details>
+    <details class="fgroup"><summary>Customer rating</summary>
+      <div class="fgroup-body"><select id="min-rating" aria-label="Minimum rating"><option value="0">Any rating</option><option value="4">4★ &amp; above</option><option value="4.3">4.3★ &amp; above</option><option value="4.5">4.5★ &amp; above</option></select></div>
+    </details>
+    <label class="check stock-only"><input type="checkbox" id="in-stock-only"><span>Show in-stock only</span></label>
+  </aside>
+
+  <div class="results">
+    <div class="results-bar">
+      <div><h2 id="results-title">All products</h2><p id="result-count" class="muted"></p></div>
+      <div class="results-tools">
+        <button type="button" class="btn btn-ghost filter-toggle" id="filter-toggle" aria-expanded="false" aria-controls="filters">Filters</button>
+        <label class="sort"><span>Sort</span>
+          <select id="sort-products">
+            <option value="recommended">Recommended</option><option value="price-low">Price: low to high</option>
+            <option value="price-high">Price: high to low</option><option value="rating">Top rated</option><option value="name">Name A–Z</option>
+          </select></label>
+      </div>
+    </div>
+    <div id="active-chips" class="active-chips"></div>
+
+    <div class="grid" id="product-grid">
+      {% for p in products %}
+      <article class="card product-card" data-id="{{ p.product_id }}" data-name="{{ p.name|lower }}" data-brand="{{ p.brand }}"
+               data-category="{{ p.category }}" data-fit="{{ p.fit }}" data-color="{{ p.color|lower }}"
+               data-description="{{ p.description|lower }}" data-sizes="{{ p.sizes|join(',') }}"
+               data-price="{{ '%.2f'|format(inr(p.price_usd)) }}" data-rating="{{ p.rating }}" data-stock="{{ 1 if p.in_stock else 0 }}" data-order="{{ loop.index }}">
+        <a class="card-media" href="/product/{{ p.product_id }}" aria-label="{{ p.name }}">
+          <img src="{{ p.image_url }}" alt="{{ p.name }}" loading="lazy" width="400" height="400">
+          {% if not p.in_stock %}<span class="ribbon ribbon-out">Sold out</span>{% elif p.available_quantity <= 20 %}<span class="ribbon">Only {{ p.available_quantity }} left</span>{% endif %}
+        </a>
+        <div class="card-body">
+          <div class="card-brand">{{ p.brand }}</div>
+          <h3><a href="/product/{{ p.product_id }}">{{ p.name }}</a></h3>
+          <div class="rating"><span class="stars" style="--r:{{ p.rating }}" aria-hidden="true"></span><b>{{ p.rating }}</b><small>({{ p.review_count }})</small></div>
+          <div class="price-row"><span class="price">₹{{ money(p.price_usd) }}</span>{% if p.fit %}<span class="tag">{{ p.fit }}</span>{% endif %}</div>
+          <div class="card-actions">
+            {% if p.sizes %}<select class="size-select" id="size-{{ p.product_id }}" aria-label="Size for {{ p.name }}">
+              <option value="">Size</option>{% for z in p.sizes %}<option value="{{ z }}">{{ z }}</option>{% endfor %}
+            </select>{% endif %}
+            <button type="button" class="btn btn-primary add-btn" data-add="{{ p.product_id }}" {% if not p.in_stock %}disabled{% endif %}>{{ 'Add to cart' if p.in_stock else 'Sold out' }}</button>
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    <div class="empty" id="empty-results" hidden>
+      <h3>Nothing matches these filters</h3>
+      <p>Try another brand, widen the price range, or clear the filters.</p>
+      <button type="button" class="btn btn-primary" id="empty-clear">Clear all filters</button>
+    </div>
+  </div>
+</section>
+{% endblock %}

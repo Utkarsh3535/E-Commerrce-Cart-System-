@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}My orders{% endblock %}
+{% block page %}orders{% endblock %}
+{% block content %}
+<section class="wrap page-head"><h1>My orders</h1><p class="muted" id="orders-sub"></p></section>
+<section class="wrap">
+  <div id="order-banner"></div>
+  <div id="orders-list" class="orders-list"></div>
+  <div id="orders-empty" class="empty" hidden><h3>No orders yet</h3><p>When you place an order it will show up here.</p><a class="btn btn-primary" href="/">Start shopping</a></div>
+</section>
+{% endblock %}

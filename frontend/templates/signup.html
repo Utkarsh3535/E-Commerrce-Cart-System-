@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Create account{% endblock %}
+{% block page %}signup{% endblock %}
+{% block content %}
+<section class="auth-wrap">
+  <div class="auth-card panel">
+    <h1>Create account</h1>
+    <p class="muted">Sign up to save your cart and see your orders any time.</p>
+    <form id="auth-form" class="auth-form" novalidate>
+      <label>Full name<input id="name" autocomplete="name" required></label>
+      <label>Email<input id="email" type="email" autocomplete="email" required></label>
+      <label>Password<input id="password" type="password" autocomplete="new-password" minlength="4" required><small class="muted">At least 4 characters</small></label>
+      <label>Confirm password<input id="confirm" type="password" autocomplete="new-password" required></label>
+      <p class="field-error" id="auth-error" role="alert" hidden></p>
+      <button class="btn btn-primary btn-lg" type="submit" id="auth-submit">Create account</button>
+    </form>
+    <p class="auth-alt">Already have an account? <a href="/login">Log in</a> &middot; Want to sell? <a href="/seller/signup">Become a seller</a></p>
+  </div>
+</section>
+{% endblock %}

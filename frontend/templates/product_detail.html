@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}{{ product.name }}{% endblock %}
+{% block page %}product{% endblock %}
+{% block content %}
+<div class="wrap crumbs" aria-label="Breadcrumb"><a href="/">Shop</a><span>/</span><a href="/?cat={{ product.category|urlencode }}">{{ category_label(product.category) }}</a><span>/</span><span>{{ product.name }}</span></div>
+
+<section class="wrap detail" data-id="{{ product.product_id }}" data-stock="{{ product.available_quantity }}">
+  <div class="detail-media"><img src="{{ product.image_url }}" alt="{{ product.name }}" width="640" height="640"></div>
+  <div class="detail-info">
+    <div class="card-brand">{{ product.brand }}</div>
+    <h1>{{ product.name }}</h1>
+    <div class="rating"><span class="stars" style="--r:{{ product.rating }}" aria-hidden="true"></span><b>{{ product.rating }}</b><small>{{ product.review_count }} ratings</small></div>
+    <div class="detail-price"><span class="price">₹{{ '{:,.2f}'.format(price_inr) }}</span><small class="muted">Inclusive of product price; tax added at checkout</small></div>
+    <p class="detail-desc">{{ product.description }}</p>
+    <dl class="specs">
+      <div><dt>Category</dt><dd>{{ category_label(product.category) }}</dd></div>
+      {% if product.color %}<div><dt>Colour</dt><dd>{{ product.color }}</dd></div>{% endif %}
+      {% if product.fit %}<div><dt>Fit</dt><dd>{{ product.fit }}</dd></div>{% endif %}
+      <div><dt>Availability</dt><dd>{% if product.in_stock %}<span class="ok">In stock ({{ product.available_quantity }} available)</span>{% else %}<span class="bad">Sold out</span>{% endif %}</dd></div>
+    </dl>
+
+    {% if product.sizes %}
+    <fieldset class="size-picker"><legend>Select size</legend>
+      <div class="pills big">{% for z in product.sizes %}<label class="pill"><input type="radio" name="size" value="{{ z }}"><span>{{ z }}</span></label>{% endfor %}</div>
+      <p class="field-error" id="size-error" hidden>Please choose a size first.</p>
+    </fieldset>
+    {% endif %}
+
+    <div class="buy-row">
+      <div class="stepper" aria-label="Quantity">
+        <button type="button" data-step="-1" aria-label="Decrease">−</button>
+        <input id="detail-qty" type="number" min="1" max="{{ product.available_quantity }}" value="1" aria-label="Quantity">
+        <button type="button" data-step="1" aria-label="Increase">+</button>
+      </div>
+      <button type="button" class="btn btn-primary btn-lg grow" id="detail-add" {% if not product.in_stock %}disabled{% endif %}>{{ 'Add to cart' if product.in_stock else 'Sold out' }}</button>
+      <button type="button" class="btn btn-dark btn-lg" id="detail-buy" {% if not product.in_stock %}disabled{% endif %}>Buy now</button>
+    </div>
+    <ul class="assure"><li>Free delivery over ₹999</li><li>Pay on delivery available</li><li>Easy order tracking in My orders</li></ul>
+  </div>
+</section>
+
+{% if related %}
+<section class="wrap related"><h2>You may also like</h2>
+  <div class="grid grid-4">
+    {% for p in related %}
+    <article class="card">
+      <a class="card-media" href="/product/{{ p.product_id }}" aria-label="{{ p.name }}"><img src="{{ p.image_url }}" alt="{{ p.name }}" loading="lazy"></a>
+      <div class="card-body"><div class="card-brand">{{ p.brand }}</div><h3><a href="/product/{{ p.product_id }}">{{ p.name }}</a></h3>
+        <div class="price-row"><span class="price">₹{{ money(p.price_usd) }}</span></div></div>
+    </article>{% endfor %}
+  </div>
+</section>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Seller sign up | Everyday Market</title>
+  <link rel="stylesheet" href="/static/seller.css">
+</head>
+<body>
+<main class="login">
+  <section class="login-art" aria-label="About Seller Centre">
+    <div class="brand"><span class="logo" aria-hidden="true">🏪</span> Everyday Market &middot; Seller Centre</div>
+    <h1>Run your shop from one place</h1>
+    <ul>
+      <li><b>1</b><span>Add new products with photos, sizes and prices</span></li>
+      <li><b>2</b><span>See every customer order and update its status</span></li>
+      <li><b>3</b><span>Keep stock and prices up to date</span></li>
+    </ul>
+  </section>
+
+  <section class="login-form-wrap">
+    <form class="login-card" id="seller-signup" novalidate>
+      <h2>Create seller account</h2>
+      <p class="muted" style="margin:0 0 20px">Start selling on Everyday Market in a minute.</p>
+      <div class="error" id="err" role="alert" hidden></div>
+      <label class="field"><span>Your name</span>
+        <input type="text" id="name" autocomplete="name" required></label>
+      <label class="field"><span>Shop name</span>
+        <input type="text" id="shop" autocomplete="organization" placeholder="e.g. Sharma General Store" required></label>
+      <label class="field"><span>Email</span>
+        <input type="email" id="email" autocomplete="username" required></label>
+      <label class="field"><span>Password</span>
+        <input type="password" id="password" autocomplete="new-password" minlength="6" required>
+        <small>At least 6 characters</small></label>
+      <label class="field"><span>Confirm password</span>
+        <input type="password" id="confirm" autocomplete="new-password" required></label>
+      <button class="btn btn-primary" type="submit" id="go">Create seller account</button>
+      <p class="alt muted">Already a seller? <a href="/seller/login">Sign in</a> &middot; <a href="/signup">Customer sign up</a> &middot; <a href="/">Go to shop</a></p>
+    </form>
+  </section>
+</main>
+<script>
+(() => {
+  const $ = (s) => document.querySelector(s);
+  const err = $("#err");
+  const show = (m) => { err.textContent = m; err.hidden = false; };
+  $("#seller-signup").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    err.hidden = true;
+    const name = $("#name").value.trim(), shopName = $("#shop").value.trim();
+    const email = $("#email").value.trim(), password = $("#password").value;
+    if (!name || !shopName || !email || !password) return show("Please fill in every field");
+    if (password.length < 6) return show("Password must be at least 6 characters");
+    if (password !== $("#confirm").value) return show("Passwords do not match");
+    const btn = $("#go"); btn.disabled = true; btn.textContent = "Creating account...";
+    try {
+      const r = await fetch("/seller/signup", { method: "POST", headers: { "Content-Type": "application/json" },
+        credentials: "same-origin", body: JSON.stringify({ name, shopName, email, password }) });
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(d.detail || "Could not create account");
+      window.location.href = "/seller";
+    } catch (ex) {
+      show(ex.message);
+      btn.disabled = false; btn.textContent = "Create seller account";
+    }
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Log in{% endblock %}
+{% block page %}login{% endblock %}
+{% block content %}
+<section class="auth-wrap">
+  <div class="auth-card panel">
+    <h1>Log in</h1>
+    <p class="muted">Welcome back. Log in to keep your cart and orders together.</p>
+    <form id="auth-form" class="auth-form" novalidate>
+      <label>Email<input id="email" type="email" autocomplete="email" required></label>
+      <label>Password<input id="password" type="password" autocomplete="current-password" required></label>
+      <p class="field-error" id="auth-error" role="alert" hidden></p>
+      <button class="btn btn-primary btn-lg" type="submit" id="auth-submit">Log in</button>
+    </form>
+    <p class="auth-alt" id="auth-alt">New here? <a href="/signup">Create an account</a> &middot; <a href="/seller/login">Seller login</a> &middot; <a href="/seller/signup">Become a seller</a></p>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>
+  /* old shopkeeper link: send sellers to their own login page */
+  if (new URLSearchParams(location.search).get("role") === "shop") location.replace("/seller/login");
+</script>
+{% endblock %}

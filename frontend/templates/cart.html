@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Your cart{% endblock %}
+{% block page %}cart{% endblock %}
+{% block content %}
+<section class="wrap page-head"><h1>Your cart</h1><p class="muted" id="cart-sub">Loading your items…</p></section>
+<section class="wrap cart-layout">
+  <div>
+    <div id="cart-items" class="cart-list" aria-live="polite"></div>
+    <div id="cart-empty" class="empty" hidden>
+      <h3>Your cart is empty</h3>
+      <p>Add a few things and they will show up here.</p>
+      <a class="btn btn-primary" href="/">Browse products</a>
+    </div>
+    <div id="ai-block" class="ai-block"></div>
+  </div>
+  <aside class="summary" id="summary-box" hidden>
+    <h2>Order summary</h2>
+    <div class="promo">
+      <label for="promo-input">Promo code</label>
+      <div class="promo-row"><input id="promo-input" placeholder="SAVE10 or FLAT5" autocomplete="off"><button type="button" class="btn btn-ghost" id="promo-apply">Apply</button></div>
+      <div id="promo-applied" class="promo-applied"></div>
+    </div>
+    <div id="pricing"></div>
+    <a class="btn btn-primary btn-lg block" href="/checkout" id="go-checkout">Proceed to checkout</a>
+    <a class="link-center" href="/">Continue shopping</a>
+  </aside>
+</section>
+{% endblock %}
